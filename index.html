@@ -30,6 +30,10 @@
     .bien { color: #8ef0a0; }
     .mal  { color: #ff9a9a; }
     #puntaje { margin-top: 12px; opacity: 0.8; }
+    .firma {
+      position: fixed; right: 16px; bottom: 12px;
+      font-size: 0.95rem; color: #6edcd2; opacity: 0.85;
+    }
   </style>
 </head>
 <body>
@@ -45,6 +49,8 @@
     <div id="mensaje"></div>
     <div id="puntaje">Aciertos: 0 de 0</div>
   </div>
+
+  <div class="firma">Alcides TV</div>
 
   <script>
     let a, b, aciertos = 0, intentos = 0, respondida = false;
