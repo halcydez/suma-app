@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practica sumas</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      font-family: system-ui, sans-serif;
+      background: #0a0f3c; color: #f0f4ff;
+    }
+    .tarjeta {
+      background: #17205f; border: 2px solid #6edcd2; border-radius: 16px;
+      padding: 32px 40px; text-align: center; width: min(90vw, 420px);
+    }
+    h1 { color: #6edcd2; margin-top: 0; }
+    .pregunta { font-size: 2.6rem; font-weight: bold; margin: 16px 0; }
+    input {
+      font-size: 1.6rem; width: 140px; text-align: center;
+      padding: 8px; border-radius: 8px; border: none;
+    }
+    button {
+      font-size: 1.1rem; margin: 16px 6px 0; padding: 10px 18px;
+      border: none; border-radius: 8px; cursor: pointer;
+      background: #6edcd2; color: #0a0f3c; font-weight: bold;
+    }
+    #mensaje { min-height: 1.6em; font-size: 1.3rem; margin-top: 16px; }
+    .bien { color: #8ef0a0; }
+    .mal  { color: #ff9a9a; }
+    #puntaje { margin-top: 12px; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="tarjeta">
+    <h1>¿Cuánto es?</h1>
+    <div class="pregunta"><span id="a"></span> + <span id="b"></span> = ?</div>
+
+    <input id="respuesta" type="number" placeholder="Tu respuesta" autofocus>
+    <br>
+    <button id="comprobar">Comprobar</button>
+    <button id="nueva">Nueva suma</button>
+
+    <div id="mensaje"></div>
+    <div id="puntaje">Aciertos: 0 de 0</div>
+  </div>
+
+  <script>
+    let a, b, aciertos = 0, intentos = 0, respondida = false;
+
+    // Número entero aleatorio entre min y max (incluidos)
+    function aleatorio(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function nuevaSuma() {
+      a = aleatorio(1, 50);
+      b = aleatorio(1, 50);
+      document.getElementById("a").textContent = a;
+      document.getElementById("b").textContent = b;
+      document.getElementById("respuesta").value = "";
+      document.getElementById("mensaje").textContent = "";
+      document.getElementById("respuesta").focus();
+      respondida = false;
+    }
+
+    function comprobar() {
+      const valor = document.getElementById("respuesta").value;
+      const msg = document.getElementById("mensaje");
+      if (valor === "") { msg.textContent = "Escribe un número."; msg.className = ""; return; }
+      if (respondida) return;               // evita contar dos veces la misma suma
+      respondida = true;
+      intentos++;
+      if (Number(valor) === a + b) {
+        aciertos++;
+        msg.textContent = "¡Correcto! 🎉";
+        msg.className = "bien";
+        setTimeout(nuevaSuma, 1200);
+      } else {
+        msg.textContent = "Incorrecto. La respuesta era " + (a + b) + ".";
+        msg.className = "mal";
+      }
+      document.getElementById("puntaje").textContent =
+        "Aciertos: " + aciertos + " de " + intentos;
+    }
+
+    document.getElementById("comprobar").addEventListener("click", comprobar);
+    document.getElementById("nueva").addEventListener("click", nuevaSuma);
+    document.getElementById("respuesta").addEventListener("keydown", e => {
+      if (e.key === "Enter") comprobar();
+    });
+
+    nuevaSuma();
+  </script>
+</body>
+</html>
